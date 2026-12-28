@@ -26,7 +26,7 @@ jobs:
   test-ubuntu:
     name: Test on Ubuntu ARM64
     if: github.event_name == 'push' || github.event.pull_request.draft == false
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -51,7 +51,7 @@ jobs:
   test-cache-install:
     name: Test caching (install)
     if: github.event_name == 'push' || github.event.pull_request.draft == false
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -75,7 +75,7 @@ jobs:
     name: Test caching (restore)
     needs: test-cache-install
     if: github.event_name == 'push' || github.event.pull_request.draft == false
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -100,7 +100,7 @@ jobs:
   test-version:
     name: Test different version
     if: github.event_name == 'push' || github.event.pull_request.draft == false
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -118,7 +118,7 @@ jobs:
   test-check-latest:
     name: Test check-latest input
     if: github.event_name == 'push' || github.event.pull_request.draft == false
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -146,12 +146,14 @@ jobs:
 
   zizmor:
     name: zizmor
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: zizmorcore/zizmor-action@3dc1ecc9bcb9e94e9b2c709687979e1298497054 # v0.6.2
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Run zizmor
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           advanced-security: false
           annotations: true
@@ -159,7 +161,7 @@ jobs:
 
   ci-result:
     name: CI Result
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     if: always()
     needs: [test-ubuntu, test-cache-install, test-cache-restore, test-version, test-check-latest, zizmor]
     permissions: {}

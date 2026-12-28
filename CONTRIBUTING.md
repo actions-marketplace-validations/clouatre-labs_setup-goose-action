@@ -58,7 +58,8 @@ The test workflow exercises:
 - `check-latest` input
 - zizmor workflow security scanning
 
-Add a test step or job when introducing new inputs, outputs, or install behaviors.
+Every new input, output, or install behavior must add a test step or
+job. Update `README.md` in the same pull request.
 
 ## PR Process
 
@@ -66,10 +67,19 @@ Add a test step or job when introducing new inputs, outputs, or install behavior
 2. Make your changes following the standards above
 3. Push and open a pull request; the PR template will guide you
 4. CI must pass before review
-5. One approval required to merge
+5. A maintainer reviews and merges
 
 ## Versioning
 
 We follow [SemVer](https://semver.org/): MAJOR (breaking), MINOR (new features), PATCH (fixes).
 
 The `v1` floating tag is updated automatically on each release to track the latest v1.x.
+
+## Issue and PR templates
+
+GitHub fills in the template when you open an issue or pull request in the
+browser. From the command line, run
+`gh repo view --json issueTemplates,pullRequestTemplates` first, because
+`--body` and `--body-file` apply no template. Issue templates are inherited from
+[clouatre-labs/.github](https://github.com/clouatre-labs/.github); only the PR
+template is local.
